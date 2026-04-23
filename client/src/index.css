@@ -43,74 +43,74 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --primary: #ff7a59;
+  --primary-foreground: #faf8f3;
+  --sidebar-primary: #2c3e50;
+  --sidebar-primary-foreground: #faf8f3;
+  --chart-1: #ff7a59;
+  --chart-2: #a8d5ba;
+  --chart-3: #2c3e50;
+  --chart-4: #ff9a7f;
+  --chart-5: #7ec8a3;
+  --radius: 1rem;
+  --background: #faf8f3;
+  --foreground: #2c3e50;
+  --card: #ffffff;
+  --card-foreground: #2c3e50;
+  --popover: #ffffff;
+  --popover-foreground: #2c3e50;
+  --secondary: #a8d5ba;
+  --secondary-foreground: #2c3e50;
+  --muted: #f0ebe3;
+  --muted-foreground: #6b7280;
+  --accent: #ff7a59;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e5ddd1;
+  --input: #f5f1eb;
+  --ring: #ff7a59;
+  --sidebar: #2c3e50;
+  --sidebar-foreground: #faf8f3;
+  --sidebar-accent: #ff7a59;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #3d5268;
+  --sidebar-ring: #ff7a59;
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --primary: #ff7a59;
+  --primary-foreground: #1a1f3a;
+  --sidebar-primary: #ff7a59;
+  --sidebar-primary-foreground: #ffffff;
+  --background: #1a1f3a;
+  --foreground: #f0ebe3;
+  --card: #2c3e50;
+  --card-foreground: #f0ebe3;
+  --popover: #2c3e50;
+  --popover-foreground: #f0ebe3;
+  --secondary: #3d5268;
+  --secondary-foreground: #d4cfc4;
+  --muted: #3d5268;
+  --muted-foreground: #a8b5c4;
+  --accent: #ff7a59;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #3d5268;
+  --input: #3d5268;
+  --ring: #ff7a59;
+  --chart-1: #ff7a59;
+  --chart-2: #a8d5ba;
+  --chart-3: #ff9a7f;
+  --chart-4: #7ec8a3;
+  --chart-5: #ffa896;
+  --sidebar: #2c3e50;
+  --sidebar-foreground: #f0ebe3;
+  --sidebar-accent: #ff7a59;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #3d5268;
+  --sidebar-ring: #ff7a59;
 }
 
 @layer base {
@@ -158,6 +158,83 @@
   .flex {
     min-height: 0;
     min-width: 0;
+  }
+
+  /* Sylla Typography System */
+  .font-body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+  }
+
+  .font-accent {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+  }
+
+  .text-display-lg {
+    @apply text-4xl leading-tight;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  .text-display-md {
+    @apply text-3xl leading-tight;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  .text-display-sm {
+    @apply text-2xl leading-tight;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  .text-body-lg {
+    @apply text-lg leading-relaxed;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .text-body-md {
+    @apply text-base leading-relaxed;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .text-body-sm {
+    @apply text-sm leading-relaxed;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* Sylla Card Styles */
+  .card-sylla {
+    @apply bg-card text-card-foreground rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+
+  .card-sylla-lg {
+    @apply bg-card text-card-foreground rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 p-8;
+  }
+
+  /* Sylla Button Styles */
+  .btn-sylla-primary {
+    @apply bg-accent text-accent-foreground px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .btn-sylla-secondary {
+    @apply bg-secondary text-secondary-foreground px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:shadow-md hover:scale-105 active:scale-95;
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* Sylla Badge Styles */
+  .badge-sylla {
+    @apply inline-flex items-center justify-center rounded-full px-3 py-1 text-sm font-semibold;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center justify-center rounded-full px-3 py-1 text-sm font-semibold bg-secondary text-secondary-foreground;
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center justify-center rounded-full px-3 py-1 text-sm font-semibold bg-accent text-accent-foreground;
   }
 
   @media (min-width: 640px) {
