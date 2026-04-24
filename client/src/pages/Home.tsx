@@ -6,6 +6,8 @@ import AnalyticsDashboard from "@/components/AnalyticsDashboard";
 import ProductCatalog from "@/components/ProductCatalog";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
+import Inventory from "./Inventory";
+import SettingsPage from "./Settings";
 
 /**
  * Sylla POS - Main Dashboard
@@ -136,11 +138,17 @@ export default function Home() {
                         <Plus size={18} />
                         New Transaction
                       </button>
-                      <button className="w-full btn-sylla-secondary flex items-center justify-center gap-2">
+                      <button
+                        onClick={() => setActiveTab("inventory")}
+                        className="w-full btn-sylla-secondary flex items-center justify-center gap-2"
+                      >
                         <Search size={18} />
                         View Inventory
                       </button>
-                      <button className="w-full btn-sylla-secondary flex items-center justify-center gap-2">
+                      <button
+                        onClick={() => setActiveTab("settings")}
+                        className="w-full btn-sylla-secondary flex items-center justify-center gap-2"
+                      >
                         <Settings size={18} />
                         Settings
                       </button>
@@ -166,12 +174,14 @@ export default function Home() {
               <ProductCatalog />
             )}
 
+            {/* Inventory Tab */}
+            {activeTab === "inventory" && (
+              <Inventory />
+            )}
+
             {/* Settings Tab */}
             {activeTab === "settings" && (
-              <div className="card-sylla-lg">
-                <h2 className="text-display-md text-foreground mb-6">Settings</h2>
-                <p className="text-body-md text-muted-foreground">Settings page coming soon...</p>
-              </div>
+              <SettingsPage />
             )}
           </div>
         </main>
