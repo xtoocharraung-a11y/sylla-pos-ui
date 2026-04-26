@@ -1,4 +1,6 @@
-import { Menu, X, Bell, User } from "lucide-react";
+import { Menu, X, User } from "lucide-react";
+import { useLocation } from "wouter";
+import NotificationDropdown from "./NotificationDropdown";
 
 interface HeaderProps {
   sidebarOpen: boolean;
@@ -14,6 +16,8 @@ interface HeaderProps {
  */
 
 export default function Header({ sidebarOpen, setSidebarOpen }: HeaderProps) {
+  const [, navigate] = useLocation();
+
   return (
     <header className="sticky top-0 z-50 bg-card text-card-foreground border-b border-border shadow-sm">
       <div className="px-6 md:px-8 py-4 flex items-center justify-between">
@@ -38,11 +42,11 @@ export default function Header({ sidebarOpen, setSidebarOpen }: HeaderProps) {
 
         {/* Right Actions */}
         <div className="flex items-center gap-4">
-          <button className="p-2 hover:bg-muted rounded-lg transition-colors duration-200 relative">
-            <Bell size={20} className="text-muted-foreground" />
-            <span className="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full"></span>
-          </button>
-          <button className="p-2 hover:bg-muted rounded-lg transition-colors duration-200">
+          <NotificationDropdown />
+          <button
+            onClick={() => navigate("/account")}
+            className="p-2 hover:bg-muted rounded-lg transition-colors duration-200"
+          >
             <User size={20} className="text-muted-foreground" />
           </button>
         </div>
