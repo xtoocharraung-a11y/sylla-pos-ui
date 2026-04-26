@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 import Inventory from "./Inventory";
 import SettingsPage from "./Settings";
+import TransactionReceiptModal from "@/components/TransactionReceiptModal";
 
 /**
  * Sylla POS - Main Dashboard
@@ -23,6 +24,7 @@ import SettingsPage from "./Settings";
 export default function Home() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeTab, setActiveTab] = useState("dashboard");
+  const [selectedTransactionId, setSelectedTransactionId] = useState<number | null>(null);
   interface Transaction {
     id: number;
     items: number;
@@ -51,6 +53,27 @@ export default function Home() {
     };
     setTransactions([newTransaction, ...transactions]);
     setActiveTab("dashboard");
+  };
+
+  const handleTransactionClick = (transactionId: number) => {
+    setSelectedTransactionId(transactionId);
+  };
+
+  const getTransactionDetails = (id: number) => {
+    const mockItems = [
+      { id: "1", name: "Coffee", quantity: 2, price: 4.99, subtotal: 9.98 },
+      { id: "2", name: "Croissant", quantity: 1, price: 3.50, subtotal: 3.50 },
+      { id: "3", name: "Cappuccino", quantity: 1, price: 5.99, subtotal: 5.99 },
+    ];
+    const subtotal = mockItems.reduce((sum, item) => sum + item.subtotal, 0);
+    const tax = subtotal * 0.1;
+    const total = subtotal + tax;
+    return {
+      items: mockItems,
+      subtotal,
+      tax,
+      total,
+    };
   };
 
   return (
@@ -124,7 +147,7 @@ export default function Home() {
                   {/* Recent Transactions - Wide Card */}
                   <div className="md:col-span-2 lg:col-span-2 card-sylla-lg">
                     <h3 className="text-display-sm text-foreground mb-6">Recent Transactions</h3>
-                    <TransactionHistory transactions={transactions} />
+                    <TransactionHistory transactions={transactions} onTransactionClick={handleTransactionClick} />
                   </div>
 
                   {/* Quick Actions - Vertical Card */}
@@ -186,6 +209,20 @@ export default function Home() {
           </div>
         </main>
       </div>
+
+      {/* Transaction Receipt Modal */}
+      {selectedTransactionId && (
+        <TransactionReceiptModal
+          isOpen={selectedTransactionId !== null}
+          onClose={() => setSelectedTransactionId(null)}
+          transactionId={selectedTransactionId.toString()}
+          {...getTransactionDetails(selectedTransactionId)}
+          timestamp={new Date().toLocaleString()}
+          paymentMethod="Credit Card"
+          customerName="John Doe"
+          cashierName="John Manager"
+        />
+      )}
     </div>
   );
 }

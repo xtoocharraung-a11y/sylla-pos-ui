@@ -10,6 +10,7 @@ interface Transaction {
 
 interface TransactionHistoryProps {
   transactions: Transaction[];
+  onTransactionClick?: (transactionId: number) => void;
 }
 
 /**
@@ -20,7 +21,7 @@ interface TransactionHistoryProps {
  * - Responsive layout
  */
 
-export default function TransactionHistory({ transactions }: TransactionHistoryProps) {
+export default function TransactionHistory({ transactions, onTransactionClick }: TransactionHistoryProps) {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "completed":
@@ -44,7 +45,8 @@ export default function TransactionHistory({ transactions }: TransactionHistoryP
         transactions.map((transaction) => (
           <div
             key={transaction.id}
-            className="flex items-center justify-between p-4 bg-muted/30 rounded-xl hover:bg-muted/50 transition-colors duration-200"
+            onClick={() => onTransactionClick?.(transaction.id)}
+            className="flex items-center justify-between p-4 bg-muted/30 rounded-xl hover:bg-muted/50 transition-colors duration-200 cursor-pointer"
           >
             <div className="flex items-center gap-4 flex-1">
               <div className="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center">
