@@ -1,6 +1,7 @@
 import { Plus, Edit2, Trash2, Search } from "lucide-react";
 import { useState } from "react";
 import AddProductModal from "./AddProductModal";
+import EditProductModal from "./EditProductModal";
 
 interface Product {
   id: number;
@@ -35,6 +36,8 @@ export default function ProductCatalog() {
   const [products, setProducts] = useState<Product[]>(SAMPLE_PRODUCTS);
   const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const filteredProducts = products.filter(
     (product) =>
@@ -65,6 +68,15 @@ export default function ProductCatalog() {
 
   const handleDeleteProduct = (id: number) => {
     setProducts(products.filter(p => p.id !== id));
+  };
+
+  const handleEditProduct = (product: Product) => {
+    setSelectedProduct(product);
+    setIsEditModalOpen(true);
+  };
+
+  const handleSaveProduct = (updatedProduct: Product) => {
+    setProducts(products.map(p => p.id === updatedProduct.id ? updatedProduct : p));
   };
 
   return (
@@ -129,7 +141,10 @@ export default function ProductCatalog() {
                 </td>
                 <td className="py-4 px-6">
                   <div className="flex items-center gap-2">
-                    <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+                    <button
+                      onClick={() => handleEditProduct(product)}
+                      className="p-2 hover:bg-muted rounded-lg transition-colors"
+                    >
                       <Edit2 size={18} className="text-muted-foreground" />
                     </button>
                     <button
@@ -172,6 +187,19 @@ export default function ProductCatalog() {
         onClose={() => setIsModalOpen(false)}
         onAddProduct={handleAddProduct}
       />
+
+      {/* Edit Product Modal */}
+      {selectedProduct && (
+        <EditProductModal
+          isOpen={isEditModalOpen}
+          onClose={() => {
+            setIsEditModalOpen(false);
+            setSelectedProduct(null);
+          }}
+          product={selectedProduct}
+          onSave={handleSaveProduct}
+        />
+      )}
     </div>
   );
 }
