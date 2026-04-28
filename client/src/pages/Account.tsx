@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { User, Mail, Phone, MapPin, Lock, LogOut, ArrowLeft, Edit2, Save } from "lucide-react";
+import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 
@@ -12,6 +13,7 @@ import Sidebar from "@/components/Sidebar";
  */
 
 export default function Account() {
+  const [, setLocation] = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
   const [profileData, setProfileData] = useState({
@@ -66,7 +68,10 @@ export default function Account() {
           <div className="p-6 md:p-8">
             {/* Header */}
             <div className="flex items-center gap-4 mb-8">
-              <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+              <button
+                onClick={() => setLocation("/")}
+                className="p-2 hover:bg-muted rounded-lg transition-colors"
+              >
                 <ArrowLeft size={24} className="text-foreground" />
               </button>
               <div>
