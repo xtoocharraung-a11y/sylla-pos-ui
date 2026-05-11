@@ -1,21 +1,21 @@
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 /**
  * AnalyticsDashboard Component - Sylla POS
  * Warm Professional Design
  * - Sales trend visualization
  * - Product performance breakdown
- * - Real-time analytics
+ * - Real-time analytics ready (can be connected to backend via tRPC)
  */
 
 const salesData = [
-  { time: "9 AM", sales: 240 },
-  { time: "10 AM", sales: 380 },
-  { time: "11 AM", sales: 520 },
-  { time: "12 PM", sales: 890 },
-  { time: "1 PM", sales: 650 },
-  { time: "2 PM", sales: 720 },
-  { time: "3 PM", sales: 480 },
+  { date: "Mon", sales: 240 },
+  { date: "Tue", sales: 380 },
+  { date: "Wed", sales: 520 },
+  { date: "Thu", sales: 890 },
+  { date: "Fri", sales: 650 },
+  { date: "Sat", sales: 720 },
+  { date: "Sun", sales: 480 },
 ];
 
 const productData = [
@@ -32,11 +32,13 @@ export default function AnalyticsDashboard() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
       {/* Sales Trend */}
       <div className="bg-muted/20 rounded-xl p-6">
-        <h4 className="text-lg text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>Sales Trend</h4>
+        <h4 className="text-lg text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+          Sales Trend
+        </h4>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={salesData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5ddd1" />
-            <XAxis dataKey="time" stroke="#6b7280" />
+            <XAxis dataKey="date" stroke="#6b7280" />
             <YAxis stroke="#6b7280" />
             <Tooltip
               contentStyle={{
@@ -57,9 +59,11 @@ export default function AnalyticsDashboard() {
         </ResponsiveContainer>
       </div>
 
-      {/* Product Breakdown */}
+      {/* Product Performance */}
       <div className="bg-muted/20 rounded-xl p-6">
-        <h4 className="text-lg text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>Product Mix</h4>
+        <h4 className="text-lg text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+          Top Products
+        </h4>
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
@@ -67,27 +71,35 @@ export default function AnalyticsDashboard() {
               cx="50%"
               cy="50%"
               labelLine={false}
-              label={({ name, value }) => `${name} ${value}%`}
+              label={({ name, value }) => `${name}: ${value}`}
               outerRadius={100}
               fill="#8884d8"
               dataKey="value"
             >
-              {productData.map((entry, index) => (
+              {productData.map((entry: any, index: number) => (
                 <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
               ))}
             </Pie>
-            <Tooltip />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "#ffffff",
+                border: "1px solid #e5ddd1",
+                borderRadius: "8px",
+              }}
+            />
           </PieChart>
         </ResponsiveContainer>
       </div>
 
-      {/* Hourly Revenue */}
-      <div className="lg:col-span-2 bg-muted/20 rounded-xl p-6">
-        <h4 className="text-lg text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>Hourly Revenue</h4>
-        <ResponsiveContainer width="100%" height={250}>
-          <BarChart data={salesData}>
+      {/* Sales by Category Bar Chart */}
+      <div className="bg-muted/20 rounded-xl p-6 lg:col-span-2">
+        <h4 className="text-lg text-foreground mb-4" style={{ fontFamily: "'Playfair Display', serif", fontWeight: 700 }}>
+          Sales by Category
+        </h4>
+        <ResponsiveContainer width="100%" height={300}>
+          <BarChart data={productData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5ddd1" />
-            <XAxis dataKey="time" stroke="#6b7280" />
+            <XAxis dataKey="name" stroke="#6b7280" />
             <YAxis stroke="#6b7280" />
             <Tooltip
               contentStyle={{
@@ -96,7 +108,7 @@ export default function AnalyticsDashboard() {
                 borderRadius: "8px",
               }}
             />
-            <Bar dataKey="sales" fill="#a8d5ba" radius={[8, 8, 0, 0]} />
+            <Bar dataKey="value" fill="#ff7a59" radius={[8, 8, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
